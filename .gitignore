@@ -1,0 +1,17 @@
+.env
+.qdrant-initialized
+*.log
+venv312/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Local database and run-time storage
+storage/
+qdrant/
+snapshots/
+
+# OS/IDE files
+.vscode/
+.idea/

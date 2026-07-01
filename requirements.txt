@@ -1,0 +1,51 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# Core
+# ──────────────────────────────────────────────────────────────────────────────
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+pydantic-settings==2.6.1
+python-multipart==0.0.20         # required for FastAPI file uploads
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Database — async runtime
+# ──────────────────────────────────────────────────────────────────────────────
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Database — sync (Alembic only; never imported by the application at runtime)
+# ──────────────────────────────────────────────────────────────────────────────
+psycopg2-binary==2.9.10
+alembic==1.14.0
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Auth
+# ──────────────────────────────────────────────────────────────────────────────
+PyJWT==2.10.1
+
+# ── Pipeline ──────────────────────────────────────────────────────────────────
+celery[redis]==5.4.0
+redis==5.2.1
+pdfplumber==0.11.4
+
+# ── LLM providers (Stage 8 — metadata extraction) ─────────────────────────────
+# All three are installed; only the one set in LLM_PROVIDER is used at runtime.
+openai==1.58.1                   # OpenRouter + Gemini use OpenAI-compat endpoint
+instructor==1.7.2                # structured Pydantic outputs via tool-calling
+anthropic==0.40.0                # direct Anthropic (optional, LLM_PROVIDER=anthropic)
+
+# ── Embeddings (Stage 9) ──────────────────────────────────────────────────────
+# sentence-transformers runs locally — no API key, no GPU needed.
+# OpenAI is optional (EMBEDDING_PROVIDER=openai).
+sentence-transformers==3.3.1
+torch                            # latest — required for Python 3.14+ (no version pin)
+
+# ── Vector DB (Stage 13) ──────────────────────────────────────────────────────
+qdrant-client==1.12.1
+
+# ── Image processing (Stage 6 — diagram crops) ────────────────────────────────
+Pillow==11.0.0
+
+# ── Cloud storage (Stage 6 + upload — optional, STORAGE_BACKEND=r2) ──────────
+boto3==1.35.94                   # Cloudflare R2 via S3-compat API
